@@ -22,6 +22,7 @@ const memoryPanel = $('#memoryPanel');
 const finalePanel = $('#finalePanel');
 const actionPanel = $('#actionPanel');
 const mobileActionToggle = $('#mobileActionToggle');
+const memoryToggle = $('#memoryToggle');
 const monthImage = $('#monthImage');
 const monthName = $('#monthName');
 const monthCaption = $('#monthCaption');
@@ -34,6 +35,7 @@ const noteModal = $('#noteModal');
 
 let currentMonth = 0;
 let appState = 'intro';
+let memoryVisible = true;
 let soundEnabled = false;
 let audioContext = null;
 let lastTime = 0;
@@ -488,13 +490,27 @@ function playChime(frequency = 660) {
   } catch (error) { console.debug('Audio is unavailable in this browser.', error); }
 }
 
+function setMemoryVisible(visible) {
+  memoryVisible = Boolean(visible);
+  memoryPanel.hidden = !memoryVisible;
+  memoryToggle.hidden = appState !== 'gallery';
+  memoryToggle.innerHTML = memoryVisible
+    ? 'Hide memories <span aria-hidden="true">⌃</span>'
+    : 'Show memories <span aria-hidden="true">✿</span>';
+  memoryToggle.setAttribute('aria-expanded', String(memoryVisible));
+}
+
 function setState(state) {
   appState = state;
   introPanel.hidden = state !== 'intro';
-  memoryPanel.hidden = state !== 'gallery';
   finalePanel.hidden = state !== 'finale';
   actionPanel.hidden = state !== 'gallery';
   mobileActionToggle.hidden = state !== 'gallery';
+  if (state === 'gallery') setMemoryVisible(true);
+  else {
+    memoryPanel.hidden = true;
+    memoryToggle.hidden = true;
+  }
   if (state !== 'gallery') actionPanel.classList.remove('mobile-open');
   const hints = {
     intro: ['The garden is ready when you are.', 'WAITING TO BEGIN'],
@@ -524,6 +540,7 @@ function buildMonthDots() {
 }
 
 function showMonth(index) {
+  if (appState === 'gallery') setMemoryVisible(true);
   currentMonth = (index + MONTHS.length) % MONTHS.length;
   const month = MONTHS[currentMonth];
   monthImage.classList.add('changing');
@@ -564,6 +581,7 @@ function previousMonth() { showMonth(currentMonth - 1); }
 
 function performAction(action) {
   if (appState !== 'gallery') return;
+  setMemoryVisible(false);
   activeAction = action;
   actionUntil = clock.elapsedTime + (action === 'fireworks' || action === 'confetti' ? 2.6 : 2.2);
   document.querySelectorAll('.action-button').forEach(btn => btn.classList.toggle('active', btn.dataset.action === action));
@@ -585,6 +603,7 @@ $('#readNoteButton').addEventListener('click', () => { noteModal.hidden = false;
 $('#closeNoteButton').addEventListener('click', () => { noteModal.hidden = true; });
 noteModal.addEventListener('click', (event) => { if (event.target === noteModal) noteModal.hidden = true; });
 $('#mobileActionToggle').addEventListener('click', () => actionPanel.classList.toggle('mobile-open'));
+memoryToggle.addEventListener('click', () => setMemoryVisible(!memoryVisible));
 document.querySelectorAll('.action-button').forEach(btn => btn.addEventListener('click', () => performAction(btn.dataset.action)));
 soundToggle.addEventListener('click', () => {
   soundEnabled = !soundEnabled;
@@ -604,6 +623,7 @@ window.addEventListener('keydown', (event) => {
   if (noteModal.hidden === false) return;
   if (appState === 'intro' && event.key === 'Enter') { beginJourney(); return; }
   if (appState === 'gallery') {
+    if (event.key.toLowerCase() === 'm') { setMemoryVisible(!memoryVisible); return; }
     if (event.key === 'ArrowRight' || event.key.toLowerCase() === 'e') { nextMonth(); return; }
     if (event.key === 'ArrowLeft') { previousMonth(); return; }
     if (/^[1-8]$/.test(event.key)) {
