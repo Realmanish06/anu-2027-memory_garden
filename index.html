@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b20">
+  <meta name="description" content="A New Year celebration and twelve-month memory journey for Lokhiii Anu.">
+  <title>Lokhiii Anu · 2027</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Lokhiii Anu 2027 home">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span><strong>LOKHIII ANU</strong><small>NEW YEAR · 2027</small></span>
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn ambient music on" title="Ambient music">♫</button>
+      <button class="icon-btn" id="fullscreenBtn" type="button" aria-label="Enter full screen" title="Full screen">⛶</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="intro scene-shell" id="introScreen" aria-labelledby="introTitle">
+      <div class="moon" aria-hidden="true"></div>
+      <div class="intro-content glass-card">
+        <p class="eyebrow"><span></span> A SMALL CELEBRATION FOR A NEW BEGINNING <span></span></p>
+        <p class="intro-year">2027 <i>✧</i> NEW YEAR EDITION</p>
+        <h1 id="introTitle">A new year,<br><em>a bright new chapter.</em></h1>
+        <p class="intro-name">Made for <strong>Lokhiii Anu</strong></p>
+        <p class="intro-copy">A little rooftop celebration, a midnight countdown, and twelve moments to revisit through the year.</p>
+        <button class="primary-btn" id="startBtn" type="button">Open the celebration <span>↗</span></button>
+        <p class="tap-hint">TAP TO BEGIN · SOUND IS OPTIONAL</p>
+      </div>
+      <div class="cityline cityline-back" aria-hidden="true"></div>
+      <div class="cityline cityline-front" aria-hidden="true"></div>
+      <div class="rooftop-floor" aria-hidden="true"></div>
+    </section>
+
+    <section class="experience scene-shell" id="experienceScreen" hidden aria-label="New Year rooftop celebration">
+      <div class="scene-heading">
+        <p class="eyebrow">✦ THE NIGHT IS YOURS TO EXPLORE ✦</p>
+        <h2>Welcome to <em>2027</em></h2>
+        <p class="subtitle">A sky full of possibilities for <strong>Lokhiii Anu</strong>.</p>
+      </div>
+
+      <div class="skyline-stage" id="skylineStage">
+        <div class="moon moon-small" aria-hidden="true"></div>
+        <div class="skyline skyline-one" aria-hidden="true"></div>
+        <div class="skyline skyline-two" aria-hidden="true"></div>
+        <div class="string-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="rooftop-rail" aria-hidden="true"></div>
+        <div class="plant plant-left" aria-hidden="true">✿</div>
+        <div class="plant plant-right" aria-hidden="true">✿</div>
+        <div class="characters" aria-label="Two animated celebration characters">
+          <div class="character character-one" id="characterOne" aria-label="Character one">
+            <div class="char-shadow"></div><div class="char-head"><span class="hair"></span><span class="eye eye-left"></span><span class="eye eye-right"></span><span class="smile"></span></div>
+            <div class="char-body"><span class="arm arm-left"></span><span class="arm arm-right"></span></div>
+            <div class="char-leg leg-left"></div><div class="char-leg leg-right"></div>
+          </div>
+          <div class="character character-two" id="characterTwo" aria-label="Character two">
+            <div class="char-shadow"></div><div class="char-head"><span class="hair"></span><span class="eye eye-left"></span><span class="eye eye-right"></span><span class="smile"></span></div>
+            <div class="char-body"><span class="arm arm-left"></span><span class="arm arm-right"></span></div>
+            <div class="char-leg leg-left"></div><div class="char-leg leg-right"></div>
+          </div>
+        </div>
+        <canvas id="effectsCanvas" aria-hidden="true"></canvas>
+        <div class="stage-caption"><span class="live-dot"></span><span id="stageCaption">The city is glowing. Choose a moment below.</span></div>
+      </div>
+
+      <section class="countdown-card glass-card" aria-live="polite">
+        <div><p class="card-label">COUNTING DOWN TO THE NEW YEAR</p><h3 id="countdownTitle">Midnight is getting closer</h3></div>
+        <div class="countdown" id="countdown" aria-label="Countdown to January 1, 2027">
+          <div><strong id="days">00</strong><span>DAYS</span></div><b>:</b>
+          <div><strong id="hours">00</strong><span>HOURS</span></div><b>:</b>
+          <div><strong id="minutes">00</strong><span>MIN</span></div><b>:</b>
+          <div><strong id="seconds">00</strong><span>SEC</span></div>
+        </div>
+      </section>
+
+      <section class="action-section" aria-labelledby="momentsTitle">
+        <div class="section-title"><div><p class="card-label">INTERACTIVE ROOFTOP</p><h3 id="momentsTitle">Choose a moment</h3></div><span class="sparkle">✧</span></div>
+        <div class="action-grid">
+          <button class="moment-btn" data-action="wave" type="button"><span>👋</span><b>Wave hello</b></button>
+          <button class="moment-btn" data-action="walk" type="button"><span>🚶</span><b>Take a walk</b></button>
+          <button class="moment-btn" data-action="dance" type="button"><span>♪</span><b>Dance break</b></button>
+          <button class="moment-btn" data-action="spin" type="button"><span>✧</span><b>Spin around</b></button>
+          <button class="moment-btn" data-action="fireworks" type="button"><span>🎆</span><b>Fireworks</b></button>
+          <button class="moment-btn" data-action="confetti" type="button"><span>🎊</span><b>Confetti</b></button>
+          <button class="moment-btn" data-action="lights" type="button"><span>💡</span><b>Light the city</b></button>
+          <button class="moment-btn" data-action="reset" type="button"><span>↺</span><b>Reset scene</b></button>
+        </div>
+      </section>
+
+      <section class="memory-section glass-card">
+        <div class="section-title"><div><p class="card-label">TWELVE LITTLE WINDOWS</p><h3>A year in memories</h3></div><button class="text-btn" id="openGalleryBtn" type="button">View all 12 <span>↗</span></button></div>
+        <div class="memory-strip" id="memoryStrip" aria-label="Monthly photo previews"></div>
+      </section>
+
+      <section class="closing-card glass-card">
+        <div class="closing-star">✦</div>
+        <p class="card-label">WHEN THE CLOCK TURNS</p>
+        <h3>Here's to a year<br><em>full of bright moments.</em></h3>
+        <p>May 2027 bring good surprises, peaceful days, fresh ideas and plenty of reasons to celebrate.</p>
+        <div class="closing-actions"><button class="primary-btn" id="letterBtn" type="button">Open your note ✉</button><button class="secondary-btn" id="replayBtn" type="button">Replay from beginning ↺</button></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>LOKHIII ANU</span><i>✦</i><span>2027</span></footer>
+
+  <dialog class="modal" id="galleryDialog" aria-labelledby="galleryTitle">
+    <div class="modal-card gallery-card">
+      <button class="modal-close" data-close="galleryDialog" type="button" aria-label="Close memories">×</button>
+      <p class="card-label">TWELVE MONTHS · TWELVE MOMENTS</p>
+      <h2 id="galleryTitle">The memory album</h2>
+      <div class="gallery-count" id="galleryCount">01 / 12</div>
+      <div class="gallery-photo-wrap"><img id="galleryPhoto" src="./january.jpeg" alt="January memory"><span class="photo-corner corner-a">✦</span><span class="photo-corner corner-b">✦</span></div>
+      <h3 class="gallery-month" id="galleryMonth">January</h3>
+      <p class="gallery-caption" id="galleryCaption">A fresh page, and a whole year of possibilities.</p>
+      <div class="gallery-controls"><button class="round-btn" id="galleryPrev" type="button" aria-label="Previous month">←</button><div class="gallery-dots" id="galleryDots"></div><button class="round-btn" id="galleryNext" type="button" aria-label="Next month">→</button></div>
+      <p class="swipe-hint">SWIPE THE PHOTO OR USE THE ARROWS</p>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="letterDialog" aria-labelledby="letterTitle">
+    <div class="modal-card letter-card">
+      <button class="modal-close" data-close="letterDialog" type="button" aria-label="Close note">×</button>
+      <div class="letter-symbol">✧</div>
+      <p class="card-label">A NOTE FOR THE NEW YEAR</p>
+      <h2 id="letterTitle">Dear Lokhiii Anu,</h2>
+      <p>Here is a little reminder that a new year is full of fresh chances, kind moments and exciting things still waiting to happen.</p>
+      <p>May you find confidence in every new step, calm in the busy days, laughter in ordinary moments and light wherever your path takes you.</p>
+      <p>Wishing you a bright, peaceful and memorable 2027.</p>
+      <p class="letter-signoff">With warm wishes <span>✦</span></p>
+      <button class="primary-btn letter-done" data-close="letterDialog" type="button">Close note</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./main.js" defer></script>
+</body>
+</html>
