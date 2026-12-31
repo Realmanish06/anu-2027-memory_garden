@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09091c" />
+  <meta name="description" content="A little 2027 memory garden made for Anu." />
+  <title>Anu • 2027 Memory Garden</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app">
+    <div class="ambient-glow glow-one"></div>
+    <div class="ambient-glow glow-two"></div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Anu 2027 home">
+        <span class="brand-mark">✿</span>
+        <span><strong>ANU</strong><small>MEMORY GARDEN · 2027</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="live-label"><i></i> A YEAR IN BLOOM</span>
+        <button class="icon-button" id="soundToggle" type="button" aria-label="Toggle ambient sound" title="Ambient sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+        </button>
+        <button class="icon-button" id="fullscreenToggle" type="button" aria-label="Toggle fullscreen" title="Fullscreen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M4 16v4h4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="stage-wrap" aria-label="Interactive 3D memory garden">
+      <canvas id="gardenCanvas" aria-label="A three dimensional flower garden at night"></canvas>
+      <div class="vignette"></div>
+      <div class="stage-topline">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE PLACE TO REMEMBER <span class="eyebrow-line"></span></div>
+        <div class="stage-heading">Twelve months. <em>One beautiful year.</em></div>
+      </div>
+
+      <div class="corner-stamp"><span>✦</span><span>2027</span><small>HAPPY NEW YEAR</small></div>
+
+      <!-- Intro state -->
+      <section class="intro-panel glass-panel" id="introPanel">
+        <div class="mini-flower">✿</div>
+        <p class="panel-kicker">A NEW YEAR GIFT</p>
+        <h1>For <em>Anu</em></h1>
+        <p class="intro-copy">A little garden filled with twelve moments, one for every month of 2027.</p>
+        <button class="primary-button" id="beginButton" type="button">Enter the garden <span>↗</span></button>
+        <p class="keyboard-hint">PRESS <kbd>ENTER</kbd> TO BEGIN</p>
+      </section>
+
+      <!-- Gallery state -->
+      <section class="memory-panel" id="memoryPanel" aria-live="polite" hidden>
+        <div class="memory-topline">
+          <span class="memory-label"><span class="tiny-flower">✿</span> MONTHLY MEMORIES</span>
+          <span class="photo-count" id="photoCount">01 / 12</span>
+        </div>
+        <div class="photo-frame">
+          <div class="photo-frame-inner">
+            <img id="monthImage" src="./photos/january.jpg" alt="January memory for Anu" />
+            <div class="photo-shine"></div>
+          </div>
+          <div class="frame-ornament ornament-tl">❀</div>
+          <div class="frame-ornament ornament-tr">❀</div>
+          <div class="frame-ornament ornament-bl">❀</div>
+          <div class="frame-ornament ornament-br">❀</div>
+        </div>
+        <div class="memory-caption">
+          <p class="month-name" id="monthName">January</p>
+          <p class="month-quote" id="monthCaption">A fresh page, and a whole year of possibilities.</p>
+        </div>
+        <div class="memory-controls">
+          <button class="round-control" id="prevMonth" type="button" aria-label="Previous month">←</button>
+          <div class="month-dots" id="monthDots" aria-label="Choose a month"></div>
+          <button class="round-control" id="nextMonth" type="button" aria-label="Next month">→</button>
+        </div>
+        <div class="gallery-footnote"><kbd>←</kbd> <kbd>→</kbd> TO EXPLORE <span>·</span> <kbd>E</kbd> NEXT MEMORY</div>
+      </section>
+
+      <!-- Character action panel -->
+      <aside class="action-panel" id="actionPanel" hidden>
+        <div class="action-panel-heading">GARDEN MOMENTS <span>✦</span></div>
+        <button class="action-button" data-action="wave" type="button"><kbd>1</kbd><span>Wave hello</span><b>↗</b></button>
+        <button class="action-button" data-action="dance" type="button"><kbd>2</kbd><span>Dance</span><b>♪</b></button>
+        <button class="action-button" data-action="spin" type="button"><kbd>3</kbd><span>Spin around</span><b>⟳</b></button>
+        <button class="action-button" data-action="highfive" type="button"><kbd>4</kbd><span>High five</span><b>✧</b></button>
+        <button class="action-button" data-action="fireworks" type="button"><kbd>5</kbd><span>Fireworks</span><b>✺</b></button>
+        <button class="action-button" data-action="confetti" type="button"><kbd>6</kbd><span>Confetti</span><b>✦</b></button>
+        <button class="action-button" data-action="lanterns" type="button"><kbd>7</kbd><span>Light the garden</span><b>☼</b></button>
+        <button class="action-button" data-action="walk" type="button"><kbd>8</kbd><span>Take a walk</span><b>→</b></button>
+      </aside>
+
+      <!-- Finale state -->
+      <section class="finale-panel glass-panel" id="finalePanel" hidden>
+        <div class="finale-sparkle">✧　✦　✧</div>
+        <p class="panel-kicker">A NEW CHAPTER BEGINS</p>
+        <h2>Happy New Year,<br /><em>Anu</em></h2>
+        <p class="finale-copy">May 2027 be full of bright days, kind people, new discoveries and memories worth keeping.</p>
+        <div class="finale-buttons">
+          <button class="primary-button" id="readNoteButton" type="button">Read your note <span>✉</span></button>
+          <button class="secondary-button" id="replayButton" type="button">Relive the memories ↺</button>
+        </div>
+      </section>
+
+      <!-- Note modal -->
+      <div class="modal-backdrop" id="noteModal" hidden>
+        <article class="letter-card">
+          <button class="modal-close" id="closeNoteButton" type="button" aria-label="Close note">×</button>
+          <div class="letter-flower">✿</div>
+          <p class="letter-kicker">A LITTLE NOTE FOR THE NEW YEAR</p>
+          <h3>Dear Anu,</h3>
+          <p>I gathered twelve little windows into the year and placed them here, one for every month.</p>
+          <p>May the days ahead bring you peaceful mornings, unexpected adventures, reasons to smile, and the courage to follow every bright idea.</p>
+          <p>Here's to a wonderful 2027 and all the moments still waiting to bloom.</p>
+          <p class="letter-signoff">With warm wishes <span>✦</span></p>
+        </article>
+      </div>
+
+      <div class="bottom-hint" id="bottomHint"><span class="hint-orb">✦</span><span id="hintText">The garden is ready when you are.</span><span class="hint-key">ENTER ↵</span></div>
+      <div class="scene-status"><span class="status-dot"></span> MEMORY GARDEN <span class="status-divider">/</span> <span id="sceneStatusText">WAITING TO BEGIN</span></div>
+      <div class="mobile-action-toggle" id="mobileActionToggle" hidden><span>Garden moments</span><span>＋</span></div>
+    </section>
+
+    <footer class="page-footer">
+      <span>MADE OF LITTLE MOMENTS <b>✿</b></span>
+      <span class="footer-center">ANU <i>✦</i> 2027</span>
+      <span>MOVE THROUGH THE YEAR <b>↗</b></span>
+    </footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
