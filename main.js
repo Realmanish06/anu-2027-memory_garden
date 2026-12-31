@@ -1,18 +1,18 @@
 import * as THREE from 'three';
 
 const MONTHS = [
-  { name: 'January', file: 'january.jpg', caption: 'A fresh page, and a whole year of possibilities.' },
-  { name: 'February', file: 'february.jpg', caption: 'A small moment that deserves a place in the sunshine.' },
-  { name: 'March', file: 'march.jpg', caption: 'New colours, new beginnings, and little things to celebrate.' },
-  { name: 'April', file: 'april.jpg', caption: 'The world feels brighter when we notice the little things.' },
-  { name: 'May', file: 'may.jpg', caption: 'A pocketful of sunshine for the days worth remembering.' },
-  { name: 'June', file: 'june.jpg', caption: 'Half a year of memories, and so much still to discover.' },
-  { name: 'July', file: 'july.jpg', caption: 'Some days turn into favourite stories without warning.' },
-  { name: 'August', file: 'august.jpg', caption: 'A reminder to pause, look around, and enjoy the view.' },
-  { name: 'September', file: 'september.jpg', caption: 'The best chapters are often made of ordinary moments.' },
-  { name: 'October', file: 'october.jpg', caption: 'A little colour for the pages that made us smile.' },
-  { name: 'November', file: 'november.jpg', caption: 'Grateful for the moments that made this year special.' },
-  { name: 'December', file: 'december.jpg', caption: 'One last page, and a thousand reasons to look forward.' },
+  { name: 'January', file: 'january.jpeg', caption: 'A fresh page, and a whole year of possibilities.' },
+  { name: 'February', file: 'february.jpeg', caption: 'A small moment that deserves a place in the sunshine.' },
+  { name: 'March', file: 'march.jpeg', caption: 'New colours, new beginnings, and little things to celebrate.' },
+  { name: 'April', file: 'april.jpeg', caption: 'The world feels brighter when we notice the little things.' },
+  { name: 'May', file: 'may.jpeg', caption: 'A pocketful of sunshine for the days worth remembering.' },
+  { name: 'June', file: 'june.jpeg', caption: 'Half a year of memories, and so much still to discover.' },
+  { name: 'July', file: 'july.jpeg', caption: 'Some days turn into favourite stories without warning.' },
+  { name: 'August', file: 'august.jpeg', caption: 'A reminder to pause, look around, and enjoy the view.' },
+  { name: 'September', file: 'september.jpeg', caption: 'The best chapters are often made of ordinary moments.' },
+  { name: 'October', file: 'october.jpeg', caption: 'A little colour for the pages that made us smile.' },
+  { name: 'November', file: 'november.jpeg', caption: 'Grateful for the moments that made this year special.' },
+  { name: 'December', file: 'december.jpeg', caption: 'One last page, and a thousand reasons to look forward.' },
 ];
 
 const $ = (selector) => document.querySelector(selector);
@@ -316,7 +316,7 @@ for (let i = 0; i < MONTHS.length; i++) {
   frame.userData.monthIndex = i;
   frame.userData.imageMesh = image;
   displayGroup.add(frame);
-  textureLoader.load(`./photos/${MONTHS[i].file}`, (texture) => {
+  textureLoader.load(`./${MONTHS[i].file}`, (texture) => {
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
     image.material.map = texture;
@@ -528,7 +528,7 @@ function showMonth(index) {
   const month = MONTHS[currentMonth];
   monthImage.classList.add('changing');
   window.setTimeout(() => {
-    monthImage.src = `./photos/${month.file}`;
+    monthImage.src = `./${month.file}`;
     monthImage.alt = `${month.name} memory for Anu`;
     monthImage.onload = () => monthImage.classList.remove('changing');
     monthImage.onerror = () => monthImage.classList.remove('changing');
