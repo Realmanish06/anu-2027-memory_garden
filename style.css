@@ -107,6 +107,9 @@ kbd { font-family: "DM Sans", sans-serif; padding: 2px 5px; border: 1px solid rg
 .hint-orb { color: var(--gold); font-size: 13px; }.hint-key { padding: 4px 7px; border: 1px solid rgba(255,225,240,.28); border-radius: 4px; color: rgba(255,240,247,.58); font-size: 7px; letter-spacing: .1em; }
 .scene-status { position: absolute; bottom: 19px; left: 21px; z-index: 3; color: rgba(246, 226, 237, .51); font-size: 7px; letter-spacing: .14em; text-shadow: 0 2px 6px #000; }
 .status-divider { margin: 0 6px; color: rgba(248, 194, 218, .4); }
+.memory-toggle { position: absolute; z-index: 7; top: 14px; right: 14px; border: 1px solid rgba(246, 190, 221, .42); background: rgba(16, 14, 34, .88); color: rgba(255, 237, 246, .92); padding: 9px 13px; border-radius: 999px; font-size: 10px; letter-spacing: .03em; cursor: pointer; box-shadow: 0 6px 22px rgba(0,0,0,.28); backdrop-filter: blur(10px); }
+.memory-toggle:hover { background: rgba(93, 42, 83, .92); border-color: rgba(246, 190, 221, .7); }
+.memory-toggle[hidden] { display: none !important; }
 .mobile-action-toggle { display: none; }
 .page-footer { height: 39px; color: rgba(237, 215, 230, .43); font-size: 8px; letter-spacing: .17em; }
 .page-footer b, .footer-center i { color: #e89abc; font-style: normal; margin-left: 5px; }
@@ -131,6 +134,7 @@ kbd { font-family: "DM Sans", sans-serif; padding: 2px 5px; border: 1px solid rg
 @media (max-width: 520px) {
   .stage-wrap { height: calc(100svh - 105px); min-height: 590px; }
   .stage-topline { top: 19px; width: 92%; }
+  .memory-toggle { top: 58px; right: 10px; padding: 8px 11px; font-size: 9px; }
   .stage-heading { font-size: 20px; }
   .eyebrow { font-size: 7px; gap: 7px; }
   .eyebrow-line { width: 18px; }
